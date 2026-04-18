@@ -1,0 +1,17 @@
+spring:
+  application:
+    name: event-processor
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,prometheus,info
+  metrics:
+    tags:
+      application: event-processor
+server:
+  port: 8080
+logging:
+  level:
+    root: INFO
+    com.incidents: DEBUG

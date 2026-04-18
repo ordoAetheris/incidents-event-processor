@@ -1,0 +1,7 @@
+{"dashboard":{"title":"Event Processor","uid":"ep-red","refresh":"10s","time":{"from":"now-15m","to":"now"},"panels":[
+{"title":"Queue Size","type":"timeseries","gridPos":{"h":8,"w":8,"x":0,"y":0},"targets":[{"expr":"event_queue_size{application=\"event-processor\"}","legendFormat":"queue"}],"datasource":"Prometheus"},
+{"title":"Consumer Lag","type":"timeseries","gridPos":{"h":8,"w":8,"x":8,"y":0},"targets":[{"expr":"event_consumer_lag{application=\"event-processor\"}","legendFormat":"lag"}],"datasource":"Prometheus"},
+{"title":"Latency p99","type":"timeseries","gridPos":{"h":8,"w":8,"x":16,"y":0},"targets":[{"expr":"histogram_quantile(0.99, sum(rate(http_server_requests_seconds_bucket{application=\"event-processor\"}[1m])) by (le))","legendFormat":"p99"}],"datasource":"Prometheus"},
+{"title":"Heap","type":"timeseries","gridPos":{"h":8,"w":12,"x":0,"y":8},"targets":[{"expr":"jvm_memory_used_bytes{application=\"event-processor\",area=\"heap\"}/1024/1024","legendFormat":"used MB"}],"datasource":"Prometheus"},
+{"title":"GC","type":"timeseries","gridPos":{"h":8,"w":12,"x":12,"y":8},"targets":[{"expr":"rate(jvm_gc_pause_seconds_sum{application=\"event-processor\"}[1m])","legendFormat":"{{action}}"}],"datasource":"Prometheus"}
+]}}
